@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        <h1>Summarizer</h1>
+      </div>
+      <button id="settings-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content">
+      <div class="page-info">
+        <h2 id="page-title">Detecting page...</h2>
+        <p id="page-url"></p>
+      </div>
+
+      <div class="action-section">
+        <button id="summarize-btn" class="primary-btn">
+          <span>Summarize Page</span>
+          <div class="loader hidden"></div>
+        </button>
+      </div>
+
+      <div id="summary-container" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Reading Time</span>
+            <span id="reading-time" class="stat-value">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Word Count</span>
+            <span id="word-count" class="stat-value">--</span>
+          </div>
+        </div>
+
+        <div class="content-box">
+          <h3>Summary</h3>
+          <div id="summary-text" class="markdown-body"></div>
+        </div>
+
+        <div class="content-box">
+          <h3>Key Insights</h3>
+          <ul id="insights-list"></ul>
+        </div>
+
+        <div class="footer-actions">
+          <button id="copy-btn" class="secondary-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Copy
+          </button>
+          <button id="highlight-btn" class="secondary-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            Highlight
+          </button>
+          <button id="reset-btn" class="secondary-btn">Reset</button>
+        </div>
+      </div>
+
+      <div id="error-container" class="hidden">
+        <div class="error-msg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <p id="error-text"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Overlay -->
+    <div id="settings-overlay" class="hidden">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h3>Settings</h3>
+          <button id="close-settings">&times;</button>
+        </div>
+        <div class="settings-body">
+          <div class="input-group">
+            <label for="ai-provider">AI Provider</label>
+            <select id="ai-provider">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI (GPT-4o-mini)</option>
+              <option value="groq" selected>Groq (Llama 3 - Ultra Fast)</option>
+            </select>
+          </div>
+          <div id="gemini-settings" class="provider-settings hidden">
+            <div class="input-group">
+              <label for="api-key">Gemini API Key</label>
+              <input type="password" id="api-key" placeholder="Enter Gemini Key">
+            </div>
+          </div>
+          <div id="openai-settings" class="provider-settings hidden">
+            <div class="input-group">
+              <label for="openai-key">OpenAI API Key</label>
+              <input type="password" id="openai-key" placeholder="Enter OpenAI Key">
+            </div>
+          </div>
+          <div id="groq-settings" class="provider-settings">
+            <div class="input-group">
+              <label for="groq-key">Groq API Key</label>
+              <input type="password" id="groq-key" placeholder="Enter Groq Key">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="summary-length">Summary Length</label>
+            <select id="summary-length">
+              <option value="short">Short (3 bullets)</option>
+              <option value="medium" selected>Medium (Detailed)</option>
+              <option value="long">Long (Comprehensive)</option>
+            </select>
+          </div>
+          <button id="save-settings" class="primary-btn">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
